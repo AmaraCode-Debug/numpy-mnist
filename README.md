@@ -50,7 +50,7 @@ The most common mistakes are 3 read as 5 (18 times), 7 read as 2 (14 times), and
 - The gradient check was the most useful test. Backprop bugs don't crash anything, they just train badly, so comparing every gradient with a numerical one (to within 1e-6) is the only way to be sure `backward()` is right.
 - Softmax followed by cross-entropy makes the output gradient just `predicted - true`, which keeps `backward()` short.
 - A learning rate of 0.5 reached the best accuracy but its loss went up three times in ten epochs. 0.01 was smooth but still far from done. 0.1 was the best trade-off.
-- The first plain softmax overflows on large values. Subtracting the row maximum fixes it without changing the result, and there's a test for it.
+- A plain softmax overflows on large values. Subtracting the row maximum avoids that without changing the result, and there's a test that feeds it huge logits.
 
 ## Known limits
 
