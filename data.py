@@ -11,8 +11,8 @@ def one_hot(labels, num_classes=NUM_CLASSES):
 
 
 def load_mnist(test_size=10000):
-    # The first download takes a minute; after that sklearn reads it from data/.
-    mnist = fetch_openml("mnist_784", version=1, as_frame=False, data_home="data", parser="liac-arff")
+    # The first download takes a minute; after that sklearn reads it from its cache in the home folder.
+    mnist = fetch_openml("mnist_784", version=1, as_frame=False, parser="liac-arff")
     x = mnist.data.astype(np.float32) / 255.0
     y = mnist.target.astype(np.int64)
 
