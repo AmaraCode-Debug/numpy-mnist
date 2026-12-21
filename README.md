@@ -6,7 +6,7 @@ A two-layer neural network written from scratch in NumPy that reads handwritten 
 
 ## How to run
 
-Python 3.11. The first run downloads MNIST (about 15 MB) through scikit-learn.
+Python 3.11. The first run downloads MNIST through scikit-learn and caches it.
 
 ```
 pip install -r requirements.txt
