@@ -30,3 +30,9 @@ def forward(params, x_batch):
     probs = softmax(logits)
     cache = {"x": x_batch, "z1": z1, "a1": a1, "probs": probs}
     return probs, cache
+
+
+def cross_entropy(probs, y_onehot):
+    # Clip so log(0) never happens when the model is confidently wrong.
+    clipped = np.clip(probs, 1e-12, 1.0)
+    return -np.sum(y_onehot * np.log(clipped)) / len(y_onehot)
