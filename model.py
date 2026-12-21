@@ -39,9 +39,16 @@ def cross_entropy(probs, y_onehot):
 
 
 def backward(params, cache, y_onehot):
-    # TODO(me): return a dict with the same keys as params ("W1", "b1", "W2", "b2"),
-    # each holding the gradient of the mean cross-entropy loss with respect to that parameter.
-    # Work from the output back to the input using cache["x"], cache["z1"], cache["a1"], cache["probs"].
-    # Remember the loss is averaged over the batch, so divide by the batch size once.
-    # Each gradient must have the same shape as the parameter it belongs to.
-    raise NotImplementedError("backward() is mine to write")
+    n = len(y_onehot)
+    # Softmax followed by cross-entropy has the simple gradient: predicted minus true.
+    dz2 = (cache["probs"] - y_onehot) / n
+    dW2 = cache["a1"].T @ dz2
+    db2 = dz2.sum(axis=0)
+
+    da1 = dz2 @ params["W2"].T
+    # ReLU passes the gradient only where its input was positive.
+    dz1 = da1 * (cache["z1"] > 0)
+    dW1 = cache["x"].T @ dz1
+    db1 = dz1.sum(axis=0)
+
+    return {"W1": dW1, "b1": db1, "W2": dW2, "b2": db2}
