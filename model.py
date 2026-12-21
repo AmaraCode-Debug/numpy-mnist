@@ -36,3 +36,12 @@ def cross_entropy(probs, y_onehot):
     # Clip so log(0) never happens when the model is confidently wrong.
     clipped = np.clip(probs, 1e-12, 1.0)
     return -np.sum(y_onehot * np.log(clipped)) / len(y_onehot)
+
+
+def backward(params, cache, y_onehot):
+    # TODO(me): return a dict with the same keys as params ("W1", "b1", "W2", "b2"),
+    # each holding the gradient of the mean cross-entropy loss with respect to that parameter.
+    # Work from the output back to the input using cache["x"], cache["z1"], cache["a1"], cache["probs"].
+    # Remember the loss is averaged over the batch, so divide by the batch size once.
+    # Each gradient must have the same shape as the parameter it belongs to.
+    raise NotImplementedError("backward() is mine to write")
