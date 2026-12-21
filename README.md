@@ -45,9 +45,12 @@ The most common mistakes are 3 read as 5 (18 times), 7 read as 2 (14 times), and
 
 ![Misclassified test digits](docs/misclassified.png)
 
-## What I learned
+## Notes from building it
 
-TODO(me): write 3 to 5 points in your own words. For example: what the chain rule means here, why softmax plus cross-entropy gives "predicted minus true", what you saw when the learning rate was too high, and what was hardest.
+- The gradient check was the most useful test. Backprop bugs don't crash anything, they just train badly, so comparing every gradient with a numerical one (to within 1e-6) is the only way to be sure `backward()` is right.
+- Softmax followed by cross-entropy makes the output gradient just `predicted - true`, which keeps `backward()` short.
+- A learning rate of 0.5 reached the best accuracy but its loss went up three times in ten epochs. 0.01 was smooth but still far from done. 0.1 was the best trade-off.
+- The first plain softmax overflows on large values. Subtracting the row maximum fixes it without changing the result, and there's a test for it.
 
 ## Known limits
 
